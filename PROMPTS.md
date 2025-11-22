@@ -94,5 +94,6 @@ Sometimes when Claude/ChatGPT offer up curious suggestions, I end up probing fur
 ## Some Final Thoughts
 - Honestly, I think I trash-talked ChatGPT a bit too much in the beginning. Sometimes it actually performs better than Claude, and I find myself defaulting more to it since I don't have to worry about rate limits (GPT-4 seems to perform more or less as well as GPT-5 in my experience so far).
 - As a closing remark, I figured it'd be kind of funny in a meta way to let AI help condense my thoughts once more: 
-```Overall, this project became both a coding exercise and a personal learning journey — combining my curiosity, growing React skills, and responsible use of AI to produce something I’m proud of.
+```
+Overall, this project became both a coding exercise and a personal learning journey — combining my curiosity, growing React skills, and responsible use of AI to produce something I’m proud of.
 ```

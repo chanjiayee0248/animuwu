@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit'
-import animeSearchReducer from "@/store/animeSearchSlice";
+import {animeSearchReducer} from "@/store/animeSearchSlice";
 
 export const store = configureStore({
     reducer: {
