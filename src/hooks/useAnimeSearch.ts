@@ -31,6 +31,7 @@ export function useAnimeSearch(): UseAnimeSearchReturn {
     const [animeData, setAnimeData] = useState<JikanAnimeSearchResponseInterface | null>(null);
 
     // Track the latest request id to prevent race conditions
+    // (since abortController is async, and there can be edge cases where it fails to abort in time)
     const latestRequestIdRef = useRef(0);
 
     // Keep a ref to the active AbortController so we can cancel previous requests
@@ -39,7 +40,7 @@ export function useAnimeSearch(): UseAnimeSearchReturn {
     // Debounce only the search query
     const debouncedSearchQuery = useDebounce(searchQuery, 250);
 
-    // Reset to first page if any search parameters change
+    // Reset to first page only if any search parameters change
     const prevParamsRef = useRef({
         searchQuery,
         airingStatus,
@@ -49,8 +50,14 @@ export function useAnimeSearch(): UseAnimeSearchReturn {
         sortDirection
     });
 
+
     useEffect(() => {
         const prev = prevParamsRef.current;
+
+        // PSR: This check MAY look redundant since useEffect already tracks these values in its dependency array,
+        // however, since useEffect runs when the component mounts, if the user were on page 2+ of results,
+        // and they click into the detail page before returning to the main page, they would be bounced back to page 1.
+        // Having learned more about redux now, I may offload this to rtk with extraReducers (builder.addMatcher(isAnyOf))
         const paramsChanged =
             prev.searchQuery !== searchQuery ||
             prev.airingStatus !== airingStatus ||
@@ -85,6 +92,8 @@ export function useAnimeSearch(): UseAnimeSearchReturn {
 
         const requestId = ++latestRequestIdRef.current;
 
+        // We can't await directly in useEffect (which cannot be async),
+        // so we define an inner async function to be able to await
         async function fetchData() {
             try {
                 dispatch(animeSearchActions.setLoading(true));
@@ -101,6 +110,9 @@ export function useAnimeSearch(): UseAnimeSearchReturn {
                     limit: 25
                 }, abortController.signal);
 
+                // PSR: This was initially suggested by AI when i asked about handling race conditions
+                // It covers the case where the first request resolves before the abortController can cancel it on 2nd fetch,
+                // Which could lead to a "flash" of old results before the newer results catch up
                 if (requestId !== latestRequestIdRef.current) return;
 
                 setAnimeData(response);
@@ -126,8 +138,8 @@ export function useAnimeSearch(): UseAnimeSearchReturn {
             }
         }
 
+
         // Voiding this because fetchData returns an undefined promise
-        // fetchData is async because you can't await directly
         // but data loading/error is already handled in state
         // so .then and .catch() is not needed
         void fetchData();

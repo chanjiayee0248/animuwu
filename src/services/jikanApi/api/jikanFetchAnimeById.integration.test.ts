@@ -188,6 +188,7 @@ describe("jikanFetchAnimeById (integration)", () => {
         assertAnimeObject(result.data);
 
         // Specific assertions for this anime
+        // PSR: It may be good to move the specific assertions to a separate config for better cleanliness
         expect(result.data.type).toBe("TV");
         expect(result.data.status).toBe("Finished Airing");
         expect(result.data.genres.length).toBeGreaterThan(0);
@@ -204,11 +205,12 @@ describe("jikanFetchAnimeById (integration)", () => {
     }, 10_000);
 
     it("fetches anime with movies type", async () => {
-        const animeId = 1; // Cowboy Bebop Movie
+        const animeId = 1; // Cowboy Bebop Movie (PSR: This is erroneous, should be 5)
         const result = await jikanFetchAnimeById(animeId);
 
         assertAnimeObject(result.data);
         expect(result.data.mal_id).toBe(animeId);
+        // PSR: Missing code: expect(result.data.type).toBe("Movie");
     }, 10_000);
 
     it("throws error for non-existent anime ID", async () => {

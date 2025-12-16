@@ -6,7 +6,7 @@ interface TestData {
     name: string;
 }
 
-// Helper id create fake Response objects
+// Helper to create fake Response objects
 const mockFetch = <T>(data: T, ok = true) => ({
     ok,
     json: async (): Promise<T> => data,

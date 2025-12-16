@@ -8,6 +8,7 @@ export function useDebounce<T>(value: T, delay: number) {
             setDebouncedValue(value);
         }, delay);
 
+        // cleanup function runs every time the dependencies change
         return () => clearTimeout(handler);
     }, [value, delay]);
 

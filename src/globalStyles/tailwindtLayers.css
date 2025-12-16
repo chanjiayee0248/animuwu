@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+/*we use layers so they can still be overridden by tailwind utility classes*/
+
 @layer base {
     button {
         cursor: pointer;

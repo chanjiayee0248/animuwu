@@ -17,11 +17,11 @@ function Pagination({currentPage, totalPages, onPageChange}: PaginationProps) {
             return Array.from({length: totalPages}, (_, i) => i + 1);
         }
 
-        const pages = new Set<number>();
+        const pages = new Set<number>(); // by using set, we get automatic deduplication! :D
         pages.add(1);
         pages.add(totalPages);
 
-        // Add current page and two neighbors on each side
+        // Add current page and two neighbors on each side (one if small screen)
         const neighbourCount = isSmallScreen ? 1 : 2;
 
         for (let i = currentPage - neighbourCount; i <= currentPage + neighbourCount; i++) {
@@ -33,8 +33,8 @@ function Pagination({currentPage, totalPages, onPageChange}: PaginationProps) {
         let prev = 0;
 
         for (const p of sorted) {
-            if (prev && p - prev > 1) {
-                // If gap of exactly one, include that page; otherwise insert ellipsis
+            if (prev && p - prev > 1) { // prevents first loop run, checks for gaps between numbers
+                // If gap of exactly one, include that page (e.g. 1 2 3 instead of 1 ... 3); otherwise insert ellipsis
                 if (p - prev === 2) {
                     result.push(prev + 1);
                 } else {

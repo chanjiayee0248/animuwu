@@ -35,6 +35,7 @@ describe("buildJikanAnimeSearchUrl", () => {
 // ------------------
 // Mock fetchJson
 // ------------------
+// replace the entire module located at @/services/_shared/fetchJson with a mock version for the duration of the current test file
 vi.mock("@/services/_shared/fetchJson");
 
 // ------------------
@@ -438,13 +439,13 @@ describe("jikanFetchAnimeSearch (unit)", () => {
         const params = { q: "Spy X Family", page: 1 };
         const result = await jikanFetchAnimeSearch(params, controller.signal);
 
-        // fetchJson called once with options containing the same signal
+        // ensure fetchJson is called once with options containing the same signal
         expect(fetchJsonMock).toHaveBeenCalledTimes(1);
         const calledOptions = fetchJsonMock.mock.calls[0][1] as RequestInit | undefined;
         expect(calledOptions).toBeDefined();
         expect(calledOptions!.signal).toBe(controller.signal);
 
-        // result still returned
+        // ensure result is still returned (abort is not called)
         expect(result).toEqual(mockResponse);
     });
 

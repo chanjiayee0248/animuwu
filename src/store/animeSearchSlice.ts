@@ -93,13 +93,12 @@ const animeSearchSlice = createSlice({
 // These are like MobX "actions" — you call them id modify state
 // Actions are automatically generated with createSlice based on the reducers defined above
 export const animeSearchActions = animeSearchSlice.actions;
-export const animeSearchReducer = animeSearchSlice.reducer;
 
 // -------------------------
 // Export reducer
 // -------------------------
-// This reducer gets added id the Redux store
-
+// This reducer gets added to the Redux store
+export const animeSearchReducer = animeSearchSlice.reducer;
 
 // HOW REDUX WORKS (for reference)
 //              Component (Chef)

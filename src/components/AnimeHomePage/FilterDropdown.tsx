@@ -42,9 +42,10 @@ function FilterDropdown<T extends Record<string, string | number | null>>({
                         if (process.env.NODE_ENV === "development") {
                             throw new Error("Unexpected dropdown label");
                         } else {
-                            return;
+                            return; // Silently handle in Prod
                         }
                     }
+                    // Pass in this value to whatever function handling the change
                     onParamChange(displayValueToParamObject[selectedLabel]);
                 }}
             >

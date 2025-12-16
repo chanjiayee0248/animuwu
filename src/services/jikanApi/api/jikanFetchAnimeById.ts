@@ -9,5 +9,6 @@ export async function jikanFetchAnimeById(animeId: number, signal?: AbortSignal)
     }
 
     const url = `${BASE_JIKAN_API_URL}/anime/${animeId}`;
+    // Pass in the abort signal if provided (i.e. connecting the tripwire)
     return fetchJson<JikanAnimeLookupResponseInterface>(url, signal ? { signal } : undefined);
 }
